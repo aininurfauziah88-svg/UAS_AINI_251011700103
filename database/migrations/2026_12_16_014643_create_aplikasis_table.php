@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('aplikasis', function (Blueprint $table) {
+            $table->id();
+            $table->string('id_aplikasi', 50)->unique();
+            $table->string('gambar')->nullable();
+            $table->string('nama_aplikasi', 100);
+            $table->string('developer', 100);
+            $table->string('versi', 50);
+            $table->text('deskripsi');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('aplikasis');
+    }
+};
